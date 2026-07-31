@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend's Day, Madam Ji 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff1744 0%, #ff69b4 25%, #ffb6d9 50%, #ff1744 75%, #ff69b4 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hearts-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        h1 {
+            color: #ff1744;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.2);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.05); }
+            50% { transform: scale(1.1); }
+        }
+
+        .subtitle {
+            color: #ff69b4;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .message {
+            background: linear-gradient(135deg, #ffe0ec 0%, #ffc0e0 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #ff1744;
+            text-align: left;
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.1);
+        }
+
+        .message p {
+            margin: 15px 0;
+        }
+
+        .special-text {
+            color: #ff1744;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-size: 1.3em;
+            color: #ff1744;
+            font-weight: bold;
+        }
+
+        .date-display {
+            color: #ff69b4;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        .flower-decoration {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .btn-container {
+            margin-top: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff1744 0%, #ff69b4 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.3);
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #ff69b4;
+            font-size: 0.9em;
+            border-top: 2px solid #ffb6d9;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsContainer"></div>
+    <div class="particles" id="particlesContainer"></div>
+
+    <div class="container">
+        <div class="flower-decoration">🌹</div>
+        
+        <h1>💖 Happy Girlfriend's Day 💖</h1>
+        <p class="subtitle">Dear Madam Ji</p>
+
+        <div class="message">
+            <p>If you're reading this, it means you've just unlocked a little surprise made especially for you. ❤️</p>
+            
+            <p>From the day you came into my life, every moment has become more beautiful. Your smile makes my day brighter, your kindness gives me strength, and your presence makes my world complete.</p>
+            
+            <p><span class="special-text">Thank you for being my happiness, my peace, and my biggest reason to smile.</span></p>
+            
+            <p>No matter where life takes us, I promise to always respect, support, and cherish you.</p>
+            
+            <p>Happy Girlfriend's Day, my beautiful Madam Ji.</p>
+            
+            <p><span class="special-text">I love you today, tomorrow, and always. ❤️</span></p>
+        </div>
+
+        <div class="flower-decoration">🌹</div>
+
+        <div class="signature">
+            Forever Yours,<br>
+            ❤️ Your Secret Admirer
+        </div>
+
+        <div class="date-display" id="dateDisplay"></div>
+
+        <div class="btn-container">
+            <button class="btn" onclick="playMusic()">🎵 Play Music</button>
+            <button class="btn" onclick="celebrateHearts()">✨ Celebrate</button>
+        </div>
+
+        <footer>
+            Made with 💕 for the most special person in my life
+        </footer>
+    </div>
+
+    <!-- Audio Element for Background Music -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Generate floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '❤️', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = -50 + 'px';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (5 + Math.random() * 4) + 's';
+                container.appendChild(heart);
+                
+                setTimeout(() => createFloatingHearts(), 3000);
+            }
+        }
+
+        // Create particles on click
+        function celebrateHearts() {
+            const container = document.getElementById('particlesContainer');
+            const hearts = ['💕', '❤️', '💖', '💗', '💝', '✨', '🌹'];
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.fontSize = (1 + Math.random() * 2) + 'em';
+                particle.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                container.appendChild(particle);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 5 + Math.random() * 10;
+                let x = parseFloat(particle.style.left);
+                let y = parseFloat(particle.style.top);
+                let vx = Math.cos(angle) * velocity;
+                let vy = Math.sin(angle) * velocity - 5;
+                
+                const animate = () => {
+                    x += vx;
+                    y += vy;
+                    vy += 0.3;
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.opacity = parseFloat(particle.style.opacity) - 0.01;
+                    
+                    if (parseFloat(particle.style.opacity) > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                animate();
+            }
+        }
+
+        // Play music function
+        function playMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            if (audio.paused) {
+                audio.play();
+                alert('🎵 Music playing... Enjoy!');
+            } else {
+                audio.pause();
+                alert('⏸️ Music paused');
+            }
+        }
+
+        // Display current date
+        function displayDate() {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('en-US', options);
+            document.getElementById('dateDisplay').textContent = today;
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+            displayDate();
+        });
+
+        // Celebrate on page load
+        window.addEventListener('load', () => {
+            setTimeout(celebrateHearts, 500);
+        });
+    </script>
+</body>
+</html>
